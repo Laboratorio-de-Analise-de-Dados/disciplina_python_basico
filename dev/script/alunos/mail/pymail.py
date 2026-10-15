@@ -5,34 +5,6 @@ from joblib import load
 import os
 
 
-def resultado_conceito_teste() -> pd.DataFrame:
-    '''
-        Cria um DataFrame com os resultados dos alunos.
-            Returns:
-                pd.DataFrame: Um DataFrame contendo os resultados dos alunos.
-    '''
-    data = {
-        'Nome Aluno': [
-                    'Guilherme Silveira',
-                    'Jessica Bodart Guimarães',
-                    'Felipe Cortez Marcolino',
-                    'Metusalen Da Silva'
-                ],
-        'Frequência Absoluta': [1, 2, 3, 4],
-        'Frequência Relativa': [7.14, 14.28, 21.42, 28.56],
-        'Nota': [6.79, 7.5, 8.0, 9.0],
-        'Conceito': ['D', 'C', 'B', 'A'],
-        'E-mail': [
-                    'gfsilveira@gmail.com',
-                    'jbodartguimaraes@gmail.com',
-                    'fecortez.marcolino@gmail.com',
-                    'smetusalen@gmail.com'
-                ]
-    }
-    df = pd.DataFrame(data)
-    return df
-
-
 def send_email_base(
         resultados: pd.DataFrame,
         subject: str = 'Conceito Python Basico, T7-2026, 🦥',
@@ -115,7 +87,10 @@ SIAPE: 2175165
 
 if __name__ == '__main__':
     # Importando os dados dos alunos a partir do arquivo salvo
-    resultados = load("./../data/df_alunos")
+    # resultados = load("./../data/df_alunos")
+
+    # Importando os dados de teste de alunos
+    resultados = load("./../data/df_test")
 
     # Enviando os emails para os alunos
     for i in range(len(resultados)):
