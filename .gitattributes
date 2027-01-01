@@ -1,0 +1,7 @@
+# Scripts montados do Windows precisam manter final de linha LF.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.ppptx filter=lfs diff=lfs merge=lfs -text
+*.7z filter=lfs diff=lfs merge=lfs -text
